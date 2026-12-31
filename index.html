@@ -9,15 +9,15 @@
 <meta name="description" content="Shest is a personal AI safety net. Drizzy voice + Studio workspace, memory with receipts.">
 <style>
 :root{
-  --paper:#f4f2ec; --ink:#141310; --grey:#6f6c63; --line:#d8d4c9; --accent:#c96a12;
+  --paper:#07090e; --ink:#eef2ff; --grey:#8b96b3; --line:rgba(255,255,255,.085); --accent:#818cf8; --cyan:#22d3ee; --muted:#aab4cc; --surface:#131721; --line-strong:rgba(129,140,248,.36);
   --display:clamp(4.2rem,14vw,12.5rem); --title:clamp(2.1rem,5.2vw,3.9rem);
   --subtitle:clamp(1.2rem,2.2vw,1.55rem); --body:1.0625rem; --label:.8125rem; --caption:.75rem;
   --ease:cubic-bezier(.23,1,.32,1); --pad:clamp(20px,5vw,72px);
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font:400 var(--body)/1.65 "Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-::selection{background:var(--ink);color:var(--paper)}
+body{background:radial-gradient(circle at 20% 0%,rgba(99,102,241,.14),transparent 46%),radial-gradient(circle at 82% 100%,rgba(34,211,238,.10),transparent 44%),var(--paper);background-attachment:fixed;color:var(--ink);font:400 var(--body)/1.65 "Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:var(--paper)}
 a{color:inherit;text-decoration:none}
 .label{font-size:var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--grey);font-variant-numeric:tabular-nums}
 header{display:flex;justify-content:space-between;align-items:baseline;padding:28px var(--pad);border-bottom:1px solid var(--line)}
@@ -28,10 +28,10 @@ main{padding:0 var(--pad)}
 .hero{padding:clamp(56px,10vh,120px) 0 clamp(72px,14vh,160px)}
 .five{max-width:520px;margin-left:auto}
 .five li{list-style:none;display:flex;gap:24px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line);color:var(--grey);font-size:var(--subtitle);line-height:1.25;transition:color .16s var(--ease),transform .16s var(--ease)}
-.five li:hover{color:var(--ink);transform:translateX(6px)}
+.five li:hover{color:var(--cyan);transform:translateX(6px)}
 .five .n{font-size:var(--label);letter-spacing:.14em;font-variant-numeric:tabular-nums}
 h1{font-size:var(--display);line-height:.92;letter-spacing:-.045em;font-weight:700;text-transform:uppercase;margin-top:clamp(40px,8vh,88px)}
-h1 .six{color:var(--accent)}
+h1 .six{background:linear-gradient(135deg,var(--accent),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero-sub{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:clamp(36px,6vh,64px)}
 .hero-sub p{grid-column:7/12;font-size:var(--subtitle);line-height:1.45;letter-spacing:-.01em}
 .hero-sub .cta{grid-column:7/12;display:flex;gap:36px;flex-wrap:wrap;font-size:var(--label);letter-spacing:.14em;text-transform:uppercase}
@@ -42,22 +42,22 @@ section{padding:clamp(72px,13vh,150px) 0;border-top:1px solid var(--line)}
 .split .label{grid-column:1/4;padding-top:14px}
 .split .body{grid-column:5/12}
 h2{font-size:var(--title);line-height:1.05;letter-spacing:-.03em;font-weight:700;margin-bottom:28px}
-.body p{max-width:58ch;color:#33312b}
+.body p{max-width:58ch;color:var(--muted)}
 .body p+p{margin-top:18px}
-.dark{background:var(--ink);color:var(--paper);margin:0 calc(-1*var(--pad));padding-left:var(--pad);padding-right:var(--pad);border-top:none}
-.dark .label{color:#9b978b}.dark .body p{color:#d9d6cc}
-.brain{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:56px;border-top:1px solid #3a382f}
+.dark{background:var(--surface);color:var(--ink);margin:0 calc(-1*var(--pad));padding-left:var(--pad);padding-right:var(--pad);border-top:none}
+.dark .label{color:var(--cyan)}.dark .body p{color:var(--muted)}
+.brain{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:56px;border-top:1px solid var(--line-strong)}
 .brain div{padding:28px 28px 8px 0}
-.brain div+div{border-left:1px solid #3a382f;padding-left:28px}
+.brain div+div{border-left:1px solid var(--line-strong);padding-left:28px}
 .brain h3{font-size:var(--subtitle);letter-spacing:-.01em;margin-bottom:10px}
 .rows{border-top:1px solid var(--line)}
 .row{display:grid;grid-template-columns:80px 1fr 1.4fr;gap:24px;padding:30px 0;border-bottom:1px solid var(--line);align-items:baseline;transition:transform .16s var(--ease)}
 .row:hover{transform:translateX(6px)}
 .row .n{font-size:var(--label);color:var(--grey);font-variant-numeric:tabular-nums;letter-spacing:.14em}
 .row h3{font-size:var(--subtitle);letter-spacing:-.015em}
-.row p{color:#33312b;max-width:52ch}
+.row p{color:var(--muted);max-width:52ch}
 footer{border-top:1px solid var(--line);padding:64px var(--pad) 40px}
-.foot-word{font-size:var(--display);line-height:.9;letter-spacing:-.045em;font-weight:700;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px var(--ink)}
+.foot-word{font-size:var(--display);line-height:.9;letter-spacing:-.045em;font-weight:700;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px var(--accent)}
 .foot-meta{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:48px;font-size:var(--caption);color:var(--grey);letter-spacing:.08em;text-transform:uppercase}
 @supports (animation-timeline:view()){
   .reveal{animation:rise .7s var(--ease) both;animation-timeline:view();animation-range:entry 0% entry 45%}
@@ -67,7 +67,7 @@ footer{border-top:1px solid var(--line);padding:64px var(--pad) 40px}
 @media (max-width:760px){
   .five{margin-left:0}.hero-sub p,.hero-sub .cta{grid-column:1/13}
   .split .label{grid-column:1/13}.split .body{grid-column:1/13}
-  .brain{grid-template-columns:1fr}.brain div+div{border-left:none;padding-left:0;border-top:1px solid #3a382f}
+  .brain{grid-template-columns:1fr}.brain div+div{border-left:none;padding-left:0;border-top:1px solid var(--line-strong)}
   .row{grid-template-columns:48px 1fr}.row p{grid-column:2}
 }
 </style>
