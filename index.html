@@ -1,17 +1,163 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shest — The 6th</title><meta name="description" content="Shest is a personal AI safety net. Drizzy voice + Studio workspace, memory with receipts.">
-<style>body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:0;background:#0b0e13;color:#e8ecf1;line-height:1.6}main{max-width:760px;margin:0 auto;padding:64px 24px}h1{font-size:2.4rem;line-height:1.15}.pill{display:inline-block;border:1px solid #2a3342;border-radius:999px;padding:4px 12px;font-size:.85rem;color:#9fb3c8}a{color:#7cc4ff}section{margin:48px 0}h2{font-size:1.4rem}.card{background:#121722;border:1px solid #232c3d;border-radius:16px;padding:20px;margin:16px 0}footer{color:#8a97a8;font-size:.9rem;margin-top:64px}</style></head>
-<body><main>
-<p class="pill">● In active development — private beta</p>
-<h1>ChatGPT. Claude. Gemini. Copilot. Grok. And Shest — the 6th.</h1>
-<p>The goal: build the sixth most capable LLM in the world — not for everyone, just for one person. An AI that actually knows you, and shows up when it matters.</p>
-<p>Shest is a personal safety-net assistant. It remembers what matters, reasons across your tools, and talks — really talks — when you need it.</p>
-<p><a href="#drizzy">Meet Drizzy ↓</a> · <a href="mailto:chase@shest.dev">chase@shest.dev</a></p>
-<section id="drizzy"><div class="card"><h2>Drizzy — the agentic interface</h2><p>Drizzy is how you command Shest. Talk to it, call it, give it a job — and watch it work: browsing, building, checking its own receipts, asking before anything irreversible. Shest is the brain; Drizzy is the agent that acts on it.</p></div>
-<div class="card"><h2>Studio — see Shest think</h2><p>Studio is the workspace where Shest's memory, tools, and reasoning come together — where tasks get planned, checked, and finished, with receipts instead of vibes.</p></div></section>
-<section><h2>Principles</h2><p><strong>Memory with receipts</strong> — durable, inspectable, correctable.<br><strong>Honest by default</strong> — says what it doesn't know, labels unverified.<br><strong>Private by design</strong> — personal data stays personal; nothing sold.</p></section>
-<section><h2>Status</h2><p>Shest is in active development and private testing. Voice (Drizzy) and Studio are working end-to-end in daily personal use; reliability hardening is the current focus. There is no public signup yet. If Shest proves itself, a limited public version may follow — if it doesn't, it stays what it was built to be: a personal safety net that works.</p></section>
-<section><h2>About</h2><p>Shest started as a personal project: an attempt to build the assistant its builder actually wanted, with the memory and follow-through commercial assistants keep promising.</p>
-<p>Contact: <a href="mailto:chase@shest.dev">chase@shest.dev</a></p></section>
-<footer>© 2026 Shest · shest.dev · chase@shest.dev<br>No investors, no hype — just receipts.<br><!-- Cartesia Startups Grant: replace this text credit with the official Cartesia Startups logo asset from the grant email/brand kit at deploy; do not claim logo obligation met until the official asset is in place. --><span>Voice powered by <a href="https://www.cartesia.ai">Cartesia</a></span><br><a href="/privacy.html">Privacy</a></footer>
-</main></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shest — The 6th</title>
+<meta name="description" content="Shest is a personal AI safety net. Drizzy voice + Studio workspace, memory with receipts.">
+<style>
+:root{
+  --paper:#f4f2ec; --ink:#141310; --grey:#6f6c63; --line:#d8d4c9; --accent:#c96a12;
+  --display:clamp(4.2rem,14vw,12.5rem); --title:clamp(2.1rem,5.2vw,3.9rem);
+  --subtitle:clamp(1.2rem,2.2vw,1.55rem); --body:1.0625rem; --label:.8125rem; --caption:.75rem;
+  --ease:cubic-bezier(.23,1,.32,1); --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 var(--body)/1.65 "Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--ink);color:var(--paper)}
+a{color:inherit;text-decoration:none}
+.label{font-size:var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--grey);font-variant-numeric:tabular-nums}
+header{display:flex;justify-content:space-between;align-items:baseline;padding:28px var(--pad);border-bottom:1px solid var(--line)}
+.wordmark{font-weight:700;letter-spacing:.22em;font-size:var(--label)}
+.drawn{background:linear-gradient(currentColor,currentColor) left bottom/0% 1px no-repeat;transition:background-size .28s var(--ease);padding-bottom:2px}
+.drawn:hover,.drawn:focus-visible{background-size:100% 1px}
+main{padding:0 var(--pad)}
+.hero{padding:clamp(56px,10vh,120px) 0 clamp(72px,14vh,160px)}
+.five{max-width:520px;margin-left:auto}
+.five li{list-style:none;display:flex;gap:24px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line);color:var(--grey);font-size:var(--subtitle);line-height:1.25;transition:color .16s var(--ease),transform .16s var(--ease)}
+.five li:hover{color:var(--ink);transform:translateX(6px)}
+.five .n{font-size:var(--label);letter-spacing:.14em;font-variant-numeric:tabular-nums}
+h1{font-size:var(--display);line-height:.92;letter-spacing:-.045em;font-weight:700;text-transform:uppercase;margin-top:clamp(40px,8vh,88px)}
+h1 .six{color:var(--accent)}
+.hero-sub{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:clamp(36px,6vh,64px)}
+.hero-sub p{grid-column:7/12;font-size:var(--subtitle);line-height:1.45;letter-spacing:-.01em}
+.hero-sub .cta{grid-column:7/12;display:flex;gap:36px;flex-wrap:wrap;font-size:var(--label);letter-spacing:.14em;text-transform:uppercase}
+.cta a .arrow{display:inline-block;transition:transform .16s var(--ease)}
+.cta a:hover .arrow{transform:translate(3px,3px)}
+section{padding:clamp(72px,13vh,150px) 0;border-top:1px solid var(--line)}
+.split{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.split .label{grid-column:1/4;padding-top:14px}
+.split .body{grid-column:5/12}
+h2{font-size:var(--title);line-height:1.05;letter-spacing:-.03em;font-weight:700;margin-bottom:28px}
+.body p{max-width:58ch;color:#33312b}
+.body p+p{margin-top:18px}
+.dark{background:var(--ink);color:var(--paper);margin:0 calc(-1*var(--pad));padding-left:var(--pad);padding-right:var(--pad);border-top:none}
+.dark .label{color:#9b978b}.dark .body p{color:#d9d6cc}
+.brain{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:56px;border-top:1px solid #3a382f}
+.brain div{padding:28px 28px 8px 0}
+.brain div+div{border-left:1px solid #3a382f;padding-left:28px}
+.brain h3{font-size:var(--subtitle);letter-spacing:-.01em;margin-bottom:10px}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:80px 1fr 1.4fr;gap:24px;padding:30px 0;border-bottom:1px solid var(--line);align-items:baseline;transition:transform .16s var(--ease)}
+.row:hover{transform:translateX(6px)}
+.row .n{font-size:var(--label);color:var(--grey);font-variant-numeric:tabular-nums;letter-spacing:.14em}
+.row h3{font-size:var(--subtitle);letter-spacing:-.015em}
+.row p{color:#33312b;max-width:52ch}
+footer{border-top:1px solid var(--line);padding:64px var(--pad) 40px}
+.foot-word{font-size:var(--display);line-height:.9;letter-spacing:-.045em;font-weight:700;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px var(--ink)}
+.foot-meta{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:48px;font-size:var(--caption);color:var(--grey);letter-spacing:.08em;text-transform:uppercase}
+@supports (animation-timeline:view()){
+  .reveal{animation:rise .7s var(--ease) both;animation-timeline:view();animation-range:entry 0% entry 45%}
+  @keyframes rise{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{animation:none}*{transition:none!important}}
+@media (max-width:760px){
+  .five{margin-left:0}.hero-sub p,.hero-sub .cta{grid-column:1/13}
+  .split .label{grid-column:1/13}.split .body{grid-column:1/13}
+  .brain{grid-template-columns:1fr}.brain div+div{border-left:none;padding-left:0;border-top:1px solid #3a382f}
+  .row{grid-template-columns:48px 1fr}.row p{grid-column:2}
+}
+</style>
+</head>
+<body>
+<header>
+  <span class="wordmark">SHEST</span>
+  <span class="label">In active development — private beta</span>
+  <a class="drawn label" href="mailto:chase@shest.dev">chase@shest.dev</a>
+</header>
+<main>
+  <div class="hero">
+    <ol class="five" aria-label="The five">
+      <li><span class="n">01</span>ChatGPT</li>
+      <li><span class="n">02</span>Claude</li>
+      <li><span class="n">03</span>Gemini</li>
+      <li><span class="n">04</span>Copilot</li>
+      <li><span class="n">05</span>Grok</li>
+    </ol>
+    <h1><span class="six">06</span> Shest.<br>The 6th.</h1>
+    <div class="hero-sub">
+      <p>The goal: build the sixth most capable LLM in the world — not for everyone, just for one person. An AI that actually knows you, and shows up when it matters.</p>
+      <p>Shest is a personal safety-net assistant. It remembers what matters, reasons across your tools, and talks — really talks — when you need it.</p>
+      <div class="cta">
+        <a class="drawn" href="#drizzy">Meet Drizzy <span class="arrow">↓</span></a>
+        <a class="drawn" href="mailto:chase@shest.dev">chase@shest.dev</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="dark reveal" id="drizzy">
+    <div class="split">
+      <p class="label">01 — Drizzy</p>
+      <div class="body">
+        <h2>Drizzy — the agentic interface</h2>
+        <p>Drizzy is how you command Shest. Talk to it, call it, give it a job — and watch it work: browsing, building, checking its own receipts, asking before anything irreversible.</p>
+        <div class="brain">
+          <div><h3>Shest is the brain</h3><p>Memory, reasoning, judgment — the model that knows one person deeply instead of everyone shallowly.</p></div>
+          <div><h3>Drizzy is the agent</h3><p>The interface that acts on it — voice, desktop, browser, tools — under command, in the open.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="split">
+      <p class="label">02 — Studio</p>
+      <div class="body">
+        <h2>Studio — see Shest think</h2>
+        <p>Studio is the workspace where Shest's memory, tools, and reasoning come together — where tasks get planned, checked, and finished, with receipts instead of vibes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="split">
+      <p class="label">03 — Principles</p>
+      <div class="body">
+        <h2>Receipts, not vibes.</h2>
+        <div class="rows">
+          <div class="row"><span class="n">01</span><h3>Memory with receipts</h3><p>Durable, inspectable, correctable.</p></div>
+          <div class="row"><span class="n">02</span><h3>Honest by default</h3><p>Says what it doesn't know, labels unverified.</p></div>
+          <div class="row"><span class="n">03</span><h3>Private by design</h3><p>Personal data stays personal; nothing sold.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="split">
+      <p class="label">04 — Status</p>
+      <div class="body">
+        <h2>Private. Proving itself.</h2>
+        <p>Shest is in active development and private testing. Voice (Drizzy) and Studio are working end-to-end in daily personal use; reliability hardening is the current focus. There is no public signup yet.</p>
+        <p>If Shest proves itself, a limited public version may follow — if it doesn't, it stays what it was built to be: a personal safety net that works.</p>
+        <p>Shest started as a personal project: an attempt to build the assistant its builder actually wanted, with the memory and follow-through commercial assistants keep promising.</p>
+        <p>Contact: <a class="drawn" href="mailto:chase@shest.dev">chase@shest.dev</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="foot-word" aria-hidden="true">Shest</div>
+  <div class="foot-meta">
+    <span>© 2026 Shest · shest.dev</span>
+    <span>No investors, no hype — just receipts.</span>
+    <!-- Cartesia Startups Grant: replace this text credit with the official Cartesia Startups logo asset from the grant email/brand kit at deploy; do not claim logo obligation met until the official asset is in place. -->
+    <span>Voice powered by <a class="drawn" href="https://www.cartesia.ai">Cartesia</a></span>
+    <a class="drawn" href="/privacy.html">Privacy</a>
+  </div>
+</footer>
+</body>
+</html>
